@@ -1,0 +1,15 @@
+{
+  "name": "api.jake",
+  "version": "0.1.0",
+  "description": "Jake backend — sync + Stockfish analysis of chess.com games",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "chess.js": "^1.2.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

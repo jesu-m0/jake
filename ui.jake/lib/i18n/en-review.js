@@ -1,0 +1,62 @@
+// Game review: the review page (app/game/[id]) and its components (coach card,
+// summary, annotated view, move list, eval graph, player strips).
+
+export const REVIEW = {
+  // Page
+  'No se pudo abrir la partida': 'Could not open the game',
+  'Volver a mis partidas': 'Back to my games',
+  'Línea del motor': 'Engine line',
+  '¿Borrar esta partida importada y su análisis?': 'Delete this imported game and its analysis?',
+  'Posición antes de la línea. Avanza con → o tocando las jugadas.': 'Position before the line. Step forward with → or by tapping the moves.',
+  'Anterior': 'Previous',
+  'Volver a la partida': 'Back to the game',
+  'Explorador de aperturas en esta posición': 'Opening explorer for this position',
+  'Explorar': 'Explore',
+  'Tablero de análisis libre desde aquí': 'Free analysis board from here',
+  'Abrir en chess.com': 'Open on chess.com',
+  'Borrar partida importada': 'Delete imported game',
+  'Reproducir (espacio)': 'Play (space)',
+  'Ayudas en el tablero: quién llega a cada casilla, colores, piezas en peligro (m)': 'Board aids: who reaches each square, colours, pieces in danger (m)',
+  'Girar tablero (f)': 'Flip board (f)',
+  'Actualizando el análisis con líneas del motor…': 'Updating the analysis with engine lines…',
+  'Revisión': 'Review',
+  'Resumen': 'Summary',
+  'Revisión en formato antiguo: se rehará sola con las líneas del motor.': 'Old-format review: it will be redone with engine lines on its own.',
+
+  // Analysis progress
+  'El análisis falló': 'The analysis failed',
+  'Stockfish está analizando la partida…': 'Stockfish is analysing the game…',
+  'En cola de análisis…': 'Queued for analysis…',
+  'Mientras tanto puedes repasar las jugadas. La revisión aparece sola en cuanto termina.': 'Meanwhile you can go through the moves. The review shows up as soon as it’s done.',
+  'Apertura: **{name}**.': 'Opening: **{name}**.',
+  'Avanza con → (o los botones de abajo) y el entrenador te explica cada jugada.': 'Step forward with → (or the buttons below) and the coach explains each move.',
+
+  // Coach actions
+  'Línea de la mejor jugada': 'Line of the best move',
+  'La jugaste en {time}: un respiro antes de mover y quizá la habrías visto.': 'You played it in {time}: one breath before moving and you might have seen it.',
+  'Ver la respuesta': 'See the reply',
+  'Lo que pasa tras tu jugada': 'What happens after your move',
+  'Ver cómo sigue': 'See how it goes on',
+  'Cómo sigue la mejor línea': 'How the best line goes on',
+  'Inténtalo tú': 'Try it yourself',
+  'Siguiente error': 'Next mistake',
+
+  // Try it yourself
+  'Encuentra una jugada mejor que ⟦{san}⟧': 'Find a better move than ⟦{san}⟧',
+  'Mueven las blancas. Arrastra una pieza o tócala y toca su destino.': 'White to move. Drag a piece, or tap it and then its square.',
+  'Mueven las negras. Arrastra una pieza o tócala y toca su destino.': 'Black to move. Drag a piece, or tap it and then its square.',
+  'Pista: mueve **{piece}** (la de {sq}).': 'Hint: move **{piece}** (the one on {sq}).',
+  'otra pieza': 'another piece',
+  'El motor no ha respondido': 'The engine didn’t answer',
+  'Stockfish está pensando…': 'Stockfish is thinking…',
+  'Evaluando tu jugada contra la mejor de la posición.': 'Checking your move against the best one in the position.',
+  'La solución: ⟦{san}⟧': 'The solution: ⟦{san}⟧',
+  '¡Bien visto! ⟦{san}⟧ es la mejor jugada.': 'Well spotted! ⟦{san}⟧ is the best move.',
+  '¡Bien! ⟦{san}⟧ también funciona.': 'Good! ⟦{san}⟧ works too.',
+  'Casi: ⟦{san}⟧ es buena, pero hay algo mejor.': 'Close: ⟦{san}⟧ is good, but there’s something better.',
+  'Sigue buscando: la idea correcta existe.': 'Keep looking: the right idea is there.',
+  'Respuesta': 'Reply',
+  'Jugar la respuesta del motor': 'Play the engine’s reply',
+  'Deshacer': 'Undo',
+  'Variante tuya:': 'Your line:',
+};

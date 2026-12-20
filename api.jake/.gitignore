@@ -1,0 +1,16 @@
+node_modules
+.env
+# the local SQLite folder only — src/data/ (endgames, opening book) is code
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# npm cache/logs (e.g. when HOME points at the project dir)
+.npm
+npm-debug.log*
+
+# El gemelo cifrado con SOPS SÍ se commitea (bloque 8) — es la copia
+# recuperable del .env de al lado. Sin la clave age no dice nada.
+!.env.sops
+!*.env.sops

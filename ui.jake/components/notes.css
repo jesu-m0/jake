@@ -1,0 +1,357 @@
+/* «Notas» (components/Notes.js). Its own colour, violet, so nothing of the
+   layer is ever mistaken for the app: no part of Jake uses it. Everything is
+   above the app (z-index 1000+; the app tops out at 70). */
+
+.nt-root {
+  --nt: #a78bfa;
+  --nt-soft: rgba(167, 139, 250, 0.14);
+  --nt-ink: #1a1230;
+  font-family: var(--font-sans);
+}
+.nt-root button { font: inherit; }
+
+/* The tab on the right edge, always there (only for accounts with notes). */
+.nt-handle {
+  position: fixed;
+  right: 0;
+  top: 58%;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px 10px 8px;
+  border: 1px solid var(--border-strong);
+  border-right: 0;
+  border-radius: 10px 0 0 10px;
+  background: rgba(24, 24, 27, 0.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--nt);
+  opacity: 0.72;
+  cursor: pointer;
+  transition: opacity 0.15s, padding 0.15s;
+}
+.nt-handle:hover { opacity: 1; padding-right: 9px; }
+.nt-handle b { font-size: 10px; font-weight: 650; line-height: 1; color: var(--text-primary); }
+
+/* Picking: a glass over the app that takes every tap. */
+.nt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  cursor: crosshair;
+  background: rgba(167, 139, 250, 0.035);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nt-box {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1002;
+  pointer-events: none;
+  border-radius: 4px;
+  outline: 2px solid var(--nt);
+  outline-offset: 1px;
+  background: var(--nt-soft);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.18);
+}
+.nt-box.hover { outline-style: dashed; box-shadow: none; background: rgba(167, 139, 250, 0.08); }
+
+.nt-pin {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1003;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 2px solid var(--bg);
+  border-radius: 11px;
+  background: var(--nt);
+  color: var(--nt-ink);
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* The bar on top while picking. */
+.nt-bar {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1004;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 16px);
+  padding: 6px 6px 6px 12px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-pop);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.nt-bar.down { top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); }
+.nt-hint { white-space: nowrap; }
+.nt-bar-actions { display: flex; align-items: center; gap: 4px; }
+.nt-bar-actions > button:not(.nt-icon) {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-3);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .nt-bar { left: 8px; right: 8px; transform: none; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+  .nt-hint { flex: 1 1 100%; color: var(--text-secondary); font-size: 12.5px; }
+  .nt-bar-actions { flex: 1; }
+  .nt-bar-actions > button:not(.nt-icon) { flex: 1; }
+}
+
+.nt-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.nt-icon:hover:not(:disabled) { background: var(--surface-3); color: var(--text-primary); }
+.nt-icon:disabled { opacity: 0.3; cursor: default; }
+
+/* Writing the note. */
+.nt-write {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1005;
+  width: min(480px, calc(100vw - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-pop);
+  color: var(--text-primary);
+  animation: nt-in 0.16s ease-out;
+}
+.nt-write.top { top: calc(8px + env(safe-area-inset-top)); }
+@keyframes nt-in { from { opacity: 0; translate: 0 6px; } }
+
+.nt-target { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.nt-target-label {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--nt-soft);
+  color: #d8ccff;
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nt-zoom { display: flex; gap: 2px; }
+
+.nt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nt-chips button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.nt-chips button:hover { color: var(--text-primary); border-color: var(--nt); }
+
+.nt-write textarea {
+  width: 100%;
+  min-height: 56px;
+  max-height: 30vh;
+  resize: vertical;
+  padding: 9px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font: 15px/1.4 var(--font-sans);
+}
+.nt-write textarea:focus { outline: none; border-color: var(--nt); }
+@media (max-width: 720px) { .nt-write textarea { font-size: 16px; } } /* iOS zooms into smaller fields */
+
+.nt-write-foot { display: flex; align-items: center; gap: 8px; }
+.nt-tip { flex: 1; min-width: 0; font-size: 12px; color: var(--text-muted); }
+.nt-btn {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface-3);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.nt-btn.primary { border-color: transparent; background: var(--nt); color: var(--nt-ink); }
+.nt-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* The list: a side panel on desktop, a sheet from below on the phone. */
+.nt-backdrop { position: fixed; inset: 0; z-index: 1006; background: rgba(0, 0, 0, 0.45); }
+.nt-list {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1007;
+  width: min(420px, 100vw);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  animation: nt-side 0.18s ease-out;
+}
+@keyframes nt-side { from { translate: 24px 0; opacity: 0; } }
+@media (max-width: 720px) {
+  .nt-list {
+    top: auto;
+    left: 0;
+    width: auto;
+    max-height: 82dvh;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: nt-up 0.2s ease-out;
+  }
+  @keyframes nt-up { from { translate: 0 30px; opacity: 0; } }
+}
+.nt-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.nt-list-head h2 { margin: 0; font-size: 15px; font-weight: 650; }
+.nt-list-head span { font-size: 12px; color: var(--text-muted); }
+.nt-list-body { flex: 1; overflow-y: auto; padding: 6px 12px 16px; overscroll-behavior: contain; }
+.nt-empty { margin: 18px 4px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.nt-group h3 {
+  margin: 14px 4px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.nt-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.nt-item {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.nt-item.done { opacity: 0.55; }
+.nt-item.focused { border-color: var(--nt); box-shadow: 0 0 0 3px var(--nt-soft); }
+.nt-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.nt-item-target {
+  min-width: 0;
+  font-size: 12px;
+  color: #c9b8ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nt-item-meta { flex: none; font-size: 11px; color: var(--text-faint); }
+.nt-item-text { margin: 4px 0 0; font-size: 14px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nt-reply {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--accent-faint);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.nt-reply svg { flex: none; margin-top: 2px; color: var(--accent); }
+.nt-item-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.nt-item-actions button {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.nt-item-actions button:hover { color: var(--text-primary); }
+.nt-item-actions button.danger { border-color: var(--loss); color: var(--loss); }
+.nt-showdone {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.nt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 1008;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 10px;
+  background: var(--text-primary);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 550;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.nt-toast button {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--nt);
+  color: var(--nt-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (max-width: 720px) { .nt-toast { bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-write, .nt-list { animation: none; }
+}

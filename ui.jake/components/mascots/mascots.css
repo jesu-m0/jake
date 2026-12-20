@@ -1,0 +1,149 @@
+/* ==========================================================================
+   The mascots (components/mascots/*), wherever they show up: the catalog in
+   app/mascotas, Muralla in Puzles, Tic-Tac the coach, the bots of Jugar.
+   Everything here starts with mz. Motion: every mascot breathes and blinks;
+   some have one moving part (wings, tail, flame…). `.jump` makes one jump.
+   All off with prefers-reduced-motion (end of file).
+   ========================================================================== */
+
+/* ── The mascot itself ── */
+.mz { display: block; overflow: visible; }
+.mz-body,
+.mz [class^='mz-'],
+.mz [class*=' mz-'] { transform-box: view-box; }
+.mz-body {
+  transform-origin: 50px 90px;
+  animation: mz-breathe 3.2s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.mz-shadow { transform-box: fill-box !important; transform-origin: center; }
+.m-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mz-blink 4.6s infinite;
+  animation-delay: var(--b, 0s);
+}
+
+.mz-float .mz-body { animation: mz-float 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.mz-float .mz-shadow { animation: mz-shadow 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.mz-hop .mz-body { animation: mz-hop 3.6s infinite; animation-delay: var(--d, 0s); }
+.mz-hop .mz-shadow { animation: mz-hop-shadow 3.6s infinite; animation-delay: var(--d, 0s); }
+.mz-jitter .mz-body { animation: mz-jitter 3.4s infinite; animation-delay: var(--d, 0s); }
+
+@keyframes mz-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.988, 1.022); } }
+@keyframes mz-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.1); } }
+@keyframes mz-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4.5px); } }
+@keyframes mz-shadow { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.8); opacity: 0.22; } }
+@keyframes mz-hop {
+  0%, 60%, 100% { transform: translateY(0) scale(1, 1); }
+  65% { transform: translateY(0) scale(1.08, 0.9); }
+  74% { transform: translateY(-13px) scale(0.95, 1.06); }
+  83% { transform: translateY(0) scale(1.07, 0.93); }
+  89% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes mz-hop-shadow { 0%, 66%, 83%, 100% { transform: scale(1); } 74% { transform: scale(0.7); opacity: 0.2; } }
+@keyframes mz-jitter {
+  0%, 78%, 100% { transform: translate(0, 0) rotate(0); }
+  80% { transform: translate(-1px, 0) rotate(-2deg); }
+  83% { transform: translate(1px, 0) rotate(2deg); }
+  86% { transform: translate(-1px, 0) rotate(-1.5deg); }
+  89% { transform: translate(1px, 0) rotate(1.5deg); }
+  92% { transform: translate(0, 0) rotate(0); }
+}
+
+/* Moving parts. Their pivot comes inline (parts.js `at`), in viewBox units. */
+.mz-sway { animation: mz-sway 2.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.mz-sway-r { animation-direction: reverse; }
+.mz-flap { animation: mz-flap 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.mz-flap-r { animation-name: mz-flap-r; }
+.mz-buzz { animation: mz-buzz 0.16s linear infinite alternate; }
+.mz-tentacle { animation: mz-tent 2.4s ease-in-out infinite; }
+.mz-wobble { animation: mz-wobble 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.mz-flicker { animation: mz-flicker 1.3s ease-in-out infinite; }
+.mz-spin { animation: mz-spin 2.6s linear infinite; }
+.mz-spin-slow { animation: mz-spin 9s linear infinite reverse; }
+.mz-twinkle { animation: mz-twinkle 2.2s ease-in-out infinite; }
+.mz-steam { animation: mz-steam 2.8s ease-out infinite; }
+.mz-rise { animation: mz-rise 2.6s ease-in infinite; }
+.mz-led { animation: mz-led 1.2s steps(1) infinite; }
+.mz-glow { animation: mz-glow 2.4s ease-in-out infinite; }
+.mz-press { animation: mz-press 1.8s ease-in-out infinite; }
+.mz-press-b { animation-delay: -0.9s; }
+.mz-wave-arm { animation: mz-wave-arm 1.4s ease-in-out infinite; }
+.mz-wave { animation: mz-flag 2.4s ease-in-out infinite; }
+.mz-tilt { animation: mz-tilt 3.8s ease-in-out infinite; }
+.mz-squish { animation: mz-squish 2.2s ease-in-out infinite; }
+.mz-swing { animation: mz-swing 3.6s ease-in-out infinite; }
+.mz-sweat { animation: mz-tear 2.6s ease-in infinite; }
+.mz-tear { animation: mz-tear 1.8s ease-in infinite; }
+.mz-run { animation: mz-run 0.28s ease-in-out infinite alternate; }
+.mz-run-b { animation-direction: alternate-reverse; }
+.mz-step { animation: mz-step 0.6s steps(1) infinite; }
+.mz-step-b { animation-delay: -0.3s; }
+.mz [class*='mz-pop'] { transform-box: fill-box; transform-origin: center; animation: mz-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.mz .mz-pop-2 { animation-delay: 0.12s; }
+
+@keyframes mz-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes mz-flap {
+  0%, 68%, 100% { transform: rotate(0); }
+  74% { transform: rotate(-14deg); }
+  80% { transform: rotate(4deg); }
+  86% { transform: rotate(-10deg); }
+  92% { transform: rotate(0); }
+}
+@keyframes mz-flap-r {
+  0%, 68%, 100% { transform: rotate(0); }
+  74% { transform: rotate(14deg); }
+  80% { transform: rotate(-4deg); }
+  86% { transform: rotate(10deg); }
+  92% { transform: rotate(0); }
+}
+@keyframes mz-buzz { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes mz-tent { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes mz-wobble {
+  0%, 100% { transform: skewX(0) scale(1, 1); }
+  20% { transform: skewX(-5deg) scale(1.03, 0.97); }
+  40% { transform: skewX(4deg) scale(0.98, 1.02); }
+  60% { transform: skewX(-2deg) scale(1.01, 0.99); }
+  80% { transform: skewX(1deg); }
+}
+@keyframes mz-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0); }
+  25% { transform: scale(1.03, 0.96) skewX(2deg); }
+  50% { transform: scale(0.97, 1.05) skewX(-2deg); }
+  75% { transform: scale(1.02, 0.98) skewX(1deg); }
+}
+@keyframes mz-spin { to { transform: rotate(360deg); } }
+@keyframes mz-twinkle { 0%, 100% { transform: scale(0.3); opacity: 0.2; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes mz-steam { 0% { transform: translateY(3px); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(-9px); opacity: 0; } }
+@keyframes mz-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
+@keyframes mz-led { 50% { opacity: 0.25; } }
+@keyframes mz-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes mz-press { 0%, 45%, 100% { transform: translateY(0); } 10%, 35% { transform: translateY(3px); } }
+@keyframes mz-wave-arm { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-14deg); } }
+@keyframes mz-flag { 0%, 100% { transform: skewY(0) scaleX(1); } 50% { transform: skewY(-4deg) scaleX(0.96); } }
+@keyframes mz-tilt { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes mz-squish { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.06, 0.93); } }
+@keyframes mz-swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes mz-tear { 0% { transform: translateY(-1px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(5px); opacity: 0; } }
+@keyframes mz-run { to { transform: translateX(2.5px); } }
+@keyframes mz-step { 50% { transform: translateY(-2px); } }
+@keyframes mz-pop { from { transform: scale(0); } }
+
+/* The jump: when a sheet opens or a mood is picked, and on hover in the grid. */
+/* The jump, then back to breathing (the second animation wins once it starts). */
+.mz.jump .mz-body { animation: mz-jump 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) both, mz-breathe 3.2s ease-in-out 0.7s infinite; }
+.mz.jump .mz-shadow { animation: mz-jump-shadow 0.7s ease both; }
+@keyframes mz-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(0) scale(1.1, 0.88); }
+  45% { transform: translateY(-14px) scale(0.93, 1.08); }
+  70% { transform: translateY(0) scale(1.07, 0.93); }
+  85% { transform: translateY(0) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes mz-jump-shadow { 0%, 18%, 70%, 100% { transform: scale(1); } 45% { transform: scale(0.65); opacity: 0.18; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mz * { animation: none !important; }
+}

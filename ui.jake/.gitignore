@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env
+.env*.local
+.vercel
+*.tsbuildinfo
+
+# npm cache/logs (e.g. when HOME points at the project dir)
+.npm
