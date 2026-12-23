@@ -1,5 +1,7 @@
 # Jake
 
+[![Version](https://img.shields.io/github/v/tag/jesu-m0/jake?label=version)](https://github.com/jesu-m0/jake/tags)
+
 Review your chess.com games with Stockfish on your own server: the move-by-move
 "game review" of the paid plans, without paying and without AI. Every explanation
 is plain chess logic (engine lines, material, threats) that you can read in the code.
@@ -43,8 +45,17 @@ docker compose up -d
 
 Open <http://localhost:3000> and link your chess.com username. On first start the
 API builds its puzzle library from the Lichess database (about 100,000 puzzles;
-it streams the full file, so expect several minutes). Puzzles say "Preparando"
+it streams the full file, so expect several minutes). Puzzles aren't available
 until it's done; everything else works meanwhile.
+
+It's one container, so plain Docker works too:
+
+```bash
+docker run -d --name jake --restart unless-stopped \
+  -p 3000:3000 -v jake-data:/data ghcr.io/jesu-m0/jake
+```
+
+To update: `git pull && docker compose pull && docker compose up -d`.
 
 Data lives in the `jake-data` volume (SQLite). The analysis runs two Stockfish
 processes; tune them with `ENGINE_THREADS` and `ENGINE_HASH_MB`.
@@ -82,7 +93,9 @@ Copy [`.env.example`](.env.example) to `.env`. All optional.
 - `ui.jake/`: Next.js 14 and react-chessboard. The coach (`lib/coach.js`), threats
   and the control map are computed in the browser with chess.js.
 
-The UI proxies `/api/*` to the API, so the browser only talks to one origin.
+Both run in the same container (`start.sh`). The UI proxies `/api/*` to the API, so
+the browser only talks to one origin. To build the image yourself:
+`docker compose up -d --build`.
 
 **Translations.** Texts are written in Spanish inside `t('…')`, and that Spanish
 text is the key: `ui.jake/lib/i18n/en-*.js` maps it to English, and a text with no

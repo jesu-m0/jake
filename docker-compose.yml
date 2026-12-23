@@ -1,23 +1,11 @@
 services:
-  ui:
-    image: ghcr.io/jesu-m0/jake-ui:latest
-    build: ./ui.jake
-    container_name: jake-ui
+  jake:
+    image: ghcr.io/jesu-m0/jake:latest
+    build: .
+    container_name: jake
     restart: unless-stopped
     ports:
       - "3000:3000"
-    depends_on:
-      - api
-
-  # Not published: the UI proxies /api/* to it.
-  api:
-    image: ghcr.io/jesu-m0/jake-api:latest
-    build: ./api.jake
-    container_name: jake-api
-    restart: unless-stopped
-    environment:
-      NODE_ENV: production
-      AUTH_MODE: ${AUTH_MODE:-none}
     env_file:
       - path: .env
         required: false

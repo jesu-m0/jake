@@ -1,6 +1,6 @@
 // The backend when API_PROXY_TARGET isn't set. oss/export.sh swaps this line
-// for the docker-compose service (http://api:8080) in the public build.
-const DEFAULT_API = 'http://api:8080';
+// for http://127.0.0.1:8080, the API inside the public image.
+const DEFAULT_API = 'http://127.0.0.1:8080';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
